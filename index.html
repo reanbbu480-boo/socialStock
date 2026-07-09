@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social & Connection Stocks Matrix</title>
+    <style>
+        :root {
+            --bg-color: #05070a;
+            --header-bg: #0b0e14;
+            --border-color: #1c2130;
+            --text-color: #f0f4f8;
+            --matrix-glow: #e11d48; /* Social/Dating App Red/Pink glow */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        header {
+            padding: 12px 20px;
+            background: var(--header-bg);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+            z-index: 100;
+        }
+
+        .title {
+            font-size: 0.95rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--matrix-glow);
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.4; }
+            50% { opacity: 1; }
+            100% { opacity: 0.4; }
+        }
+
+        .meta {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        /* 8-Chart Matrix Layout (4 Columns x 2 Rows) */
+        .dashboard-matrix {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 2px;
+            padding: 2px;
+            background-color: var(--bg-color);
+            overflow-y: auto;
+        }
+
+        /* Mobile/Tablet Fallback */
+        @media (max-width: 1200px) {
+            .dashboard-matrix {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .dashboard-matrix {
+                grid-template-columns: 1fr;
+                grid-template-rows: repeat(8, 1fr);
+            }
+        }
+
+        .chart-cell {
+            background: var(--header-bg);
+            border: 1px solid var(--border-color);
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-height: 300px; /* Slightly taller since there are only 2 rows */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="title">
+            <div class="live-dot"></div>
+            US SOCIAL & CONNECTION MATRIX
+        </div>
+        <div class="meta">NASDAQ & NYSE Exchanges • 1-Min Interval</div>
+    </header>
+
+    <div class="dashboard-matrix">
+        <div class="chart-cell" id="chart_meta"></div>
+        <div class="chart-cell" id="chart_snap"></div>
+        <div class="chart-cell" id="chart_reddit"></div>
+        <div class="chart-cell" id="chart_pinterest"></div>
+        
+        <div class="chart-cell" id="chart_google"></div>
+        <div class="chart-cell" id="chart_match"></div>
+        <div class="chart-cell" id="chart_bumble"></div>
+        <div class="chart-cell" id="chart_microsoft"></div>
+    </div>
+
+    <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+    
+    <script type="text/javascript">
+        const socialStocks = [
+            // Row 1
+            { symbol: "NASDAQ:META",  id: "chart_meta" },       // Meta (Facebook/IG/WhatsApp)
+            { symbol: "NYSE:SNAP",    id: "chart_snap" },       // Snap Inc (Snapchat)
+            { symbol: "NYSE:RDDT",    id: "chart_reddit" },     // Reddit (Community Forums)
+            { symbol: "NYSE:PINS",    id: "chart_pinterest" },  // Pinterest (Visual Discovery)
+            
+            // Row 2
+            { symbol: "NASDAQ:GOOGL", id: "chart_google" },     // Alphabet (YouTube Communities)
+            { symbol: "NASDAQ:MTCH",  id: "chart_match" },      // Match Group (Tinder/Hinge)
+            { symbol: "NASDAQ:BMBL",  id: "chart_bumble" },     // Bumble (Dating & BFF)
+            { symbol: "NASDAQ:MSFT",  id: "chart_microsoft" }   // Microsoft (LinkedIn)
+        ];
+
+        socialStocks.forEach(stock => {
+            new TradingView.widget({
+                "autosize": true,
+                "symbol": stock.symbol,
+                "interval": "1", 
+                "timezone": "exchange",
+                "theme": "dark",
+                "style": "1", // 1 = Candles
+                "locale": "en",
+                "enable_publishing": false,
+                "backgroundColor": "#0b0e14",
+                "gridColor": "rgba(28, 33, 48, 0.4)",
+                "hide_top_toolbar": true,
+                "hide_legend": false, 
+                "save_image": false,
+                "container_id": stock.id,
+                "studies": [
+                    "Volume@tv-basicstudies"
+                ]
+            });
+        });
+    </script>
+
+</body>
+</html>
